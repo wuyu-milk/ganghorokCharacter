@@ -108,6 +108,17 @@ h3::before,h3::after{content:'';flex:1;border-top:1px solid var(--fg);opacity:.5
 .title:empty{display:none}
 .pair{font:900 30px/1.3 'Noto Serif KR','Noto Serif SC',serif;word-break:keep-all;overflow-wrap:anywhere}
 .pair:empty{display:none}
+#fit{width:min(560px,94vw);max-height:94vh;padding:14px;background:var(--ink);color:var(--paper);border:3px double var(--paper)}
+#fit::backdrop{background:rgba(0,0,0,.7)}
+#fit h2{margin:0;font:22px 'Song Myung',serif}
+#fit small{display:block;margin-bottom:8px}
+#pad{position:relative;height:min(58vh,520px);overflow:hidden;background:#000;touch-action:none;cursor:grab;user-select:none}
+#pad img{position:absolute;max-width:none;pointer-events:none}
+#win{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2000px rgba(0,0,0,.62);pointer-events:none}
+#fit label{margin:10px 0}
+#fit input{padding:0;border:0;accent-color:var(--paper)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.acts button{padding:6px 2px}
 </style>
 </head>
 <body>
@@ -155,6 +166,13 @@ h3::before,h3::after{content:'';flex:1;border-top:1px solid var(--fg);opacity:.5
 <h3>과거사 / 특이사항</h3><p data-o="past"></p>
 </div></div></div></div></div></div>
 </main>
+<dialog id="fit" aria-labelledby="fitname">
+<h2 id="fitname"></h2>
+<small>끌어서 옮기고, 막대로 크기를 맞춰요. 어두운 부분은 잘려요.</small>
+<div id="pad" tabindex="0" aria-label="그림 위치. 방향키로 옮기기"><img alt=""><div id="win"></div></div>
+<label><span>크기 <output id="zv"></output></span><input type="range" id="zr" min="30" max="400"></label>
+<div class="acts"><button type="button" data-a="swap">다른 그림</button><button type="button" data-a="init">처음대로</button><button type="button" data-a="cancel">취소</button><button type="button" data-a="ok" class="go">적용</button></div>
+</dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),KEY='gangho-sheet';
@@ -178,9 +196,67 @@ function render(){
   people.forEach((d,n)=>{
     const el=els[n];
     fields.forEach(i=>el.querySelector(`[data-o="${i.name}"]`).textContent=d.v[i.name]||empty[i.name]);
-    for(const k in hint){const e=el.querySelector('.'+k);e.style.backgroundImage=d.pics[k]?`url(${d.pics[k]})`:'';e.innerHTML=d.pics[k]?'':hint[k]}
+    for(const k in hint){const e=el.querySelector('.'+k);e.style.backgroundImage=d.pics[k]?`url(${d.pics[k]})`:'';e.innerHTML=d.pics[k]?'':hint[k];place(n,k)}
   });
 }
+const sizes={};
+function natural(src,done){
+  if(sizes[src])return done(sizes[src]);
+  const i=new Image();i.onload=()=>done(sizes[src]=[i.width,i.height]);i.src=src;
+}
+// 틀(W×H) 안에서 그림이 놓일 자리. 위치는 틀 크기에 대한 비율로 저장
+function rect(k,W,H,[iw,ih],a){
+  const s=(k==='full'?Math.min:Math.max)(W/iw,H/ih)*a.z,w=iw*s,h=ih*s;
+  return {w,h,l:(W-w)/2+a.x*W,t:(k==='full'?(H-h)/2:0)+a.y*H};
+}
+function place(n,k){
+  const e=els[n].querySelector('.'+k),src=people[n].pics[k],a=people[n].adj?.[k];
+  if(!src||!a){e.style.backgroundSize=e.style.backgroundPosition='';return}
+  natural(src,dim=>{
+    if(people[n].pics[k]!==src||!e.clientWidth)return;
+    const r=rect(k,e.clientWidth,e.clientHeight,dim,a);
+    e.style.backgroundSize=`${r.w}px ${r.h}px`;e.style.backgroundPosition=`${r.l}px ${r.t}px`;
+  });
+}
+const dlg=$('#fit'),pad=$('#pad'),pimg=pad.querySelector('img'),win=$('#win'),zr=$('#zr');
+let ed=null;
+function draw(){
+  if(!ed)return;
+  const e=els[ed.n].querySelector('.'+ed.k),full=ed.k==='full';
+  const ew=e.clientWidth||(full?310:150),eh=e.clientHeight||(full?640:150);
+  const q=Math.min(pad.clientWidth*.72/ew,pad.clientHeight*.8/eh),W=ew*q,H=eh*q;
+  const L=(pad.clientWidth-W)/2,T=(pad.clientHeight-H)/2,r=rect(ed.k,W,H,ed.dim,ed.a);
+  Object.assign(win.style,{left:L-2+'px',top:T-2+'px',width:W+4+'px',height:H+4+'px',borderRadius:full?'0':'50%'});
+  Object.assign(pimg.style,{left:L+r.l+'px',top:T+r.t+'px',width:r.w+'px',height:r.h+'px'});
+  ed.W=W;ed.H=H;zr.value=Math.round(ed.a.z*100);$('#zv').textContent=zr.value+'%';
+}
+function adjust(n,k){
+  const src=people[n].pics[k];
+  natural(src,dim=>{
+    ed={n,k,dim,a:{z:1,x:0,y:0,...people[n].adj?.[k]}};pimg.src=src;
+    $('#fitname').textContent=(k==='full'?'전신':'두상')+' 크기 조절';
+    if(!dlg.open)dlg.showModal();
+    draw();
+  });
+}
+function move(dx,dy){ed.a.x+=dx/ed.W;ed.a.y+=dy/ed.H;draw()}
+function size(z){ed.a.z=Math.min(4,Math.max(.3,z));draw()}
+let last=null;
+pad.onpointerdown=e=>{last=[e.clientX,e.clientY];pad.setPointerCapture(e.pointerId)};
+pad.onpointermove=e=>{if(last){move(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY]}};
+pad.onpointerup=pad.onpointercancel=()=>last=null;
+pad.addEventListener('wheel',e=>{e.preventDefault();size(ed.a.z*(e.deltaY<0?1.06:1/1.06))},{passive:false});
+pad.onkeydown=e=>{const d={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(d){e.preventDefault();move(...d)}};
+zr.oninput=()=>size(zr.value/100);
+addEventListener('resize',()=>{if(dlg.open)draw()});
+dlg.querySelector('.acts').onclick=e=>{
+  const act=e.target.dataset.a;if(!act)return;
+  if(act==='init'){ed.a={z:1,x:0,y:0};draw();return}
+  const {n,k,a}=ed;
+  if(act==='ok'){(people[n].adj??={})[k]=a;render();store()}
+  dlg.close();
+  if(act==='swap'){cur=n;fill();f.querySelector(`[data-img="${k}"]`).click()}
+};
 function fill(){
   fields.forEach(i=>i.value=people[cur].v[i.name]||(i.name==='sect'?'남궁세가':''));
   f.querySelectorAll('[data-img]').forEach(i=>i.value='');
@@ -253,14 +329,14 @@ f.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{cur=+b.dataset.tab;fi
 $('#count').onchange=$('#mode').onchange=()=>{layout();store()};
 f.querySelectorAll('[data-img]').forEach(input=>{
   const k=input.dataset.img;
-  els.forEach((el,n)=>el.querySelector('.'+k).onclick=()=>{cur=n;fill();input.click()});
+  els.forEach((el,n)=>el.querySelector('.'+k).onclick=()=>{cur=n;fill();people[n].pics[k]?adjust(n,k):input.click()});
   input.onchange=()=>{
-    const file=input.files[0],who=people[cur];if(!file)return;
+    const file=input.files[0],n=cur,who=people[n];if(!file)return;
     const img=new Image(),url=URL.createObjectURL(file);
     img.onload=()=>{
       const z=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');
       c.width=img.width*z;c.height=img.height*z;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      who.pics[k]=(k==='full'?trim(c):c).toDataURL('image/webp',.86);URL.revokeObjectURL(url);render();store();
+      who.pics[k]=(k==='full'?trim(c):c).toDataURL('image/webp',.86);URL.revokeObjectURL(url);delete who.adj?.[k];input.value='';render();store();adjust(n,k);
     };
     img.onerror=()=>$('#msg').textContent='이 파일은 열 수 없어요. PNG나 JPG로 넣어 주세요.';
     img.src=url;
@@ -330,6 +406,7 @@ view.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();se
 const watch=new ResizeObserver(zoom);watch.observe(sheet);watch.observe(view);
 fillRel();fill();render();layout();
 new ResizeObserver(paint).observe(sheet);
+els.forEach((el,n)=>['full','head'].forEach(k=>new ResizeObserver(()=>place(n,k)).observe(el.querySelector('.'+k))));
 </script>
 </body>
 </html>
