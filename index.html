@@ -1,279 +1,332 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>강호록 인물첩</title>
-    <meta
-      name="claude:search"
-      content="강호록풍 무협 캐릭터 시트 제작기. 이름, 별호, 문파, 성격, 전신과 두상 그림을 넣어 이미지로 저장하는 인물 프로필 폼. 짙은 청록과 미색의 중국풍 디자인."
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Song+Myung&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root{--ink:#1a2827;--paper:#f4efdf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-      *{box-sizing:border-box}
-      body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.7 'Noto Serif KR',serif}
-      main{display:flex;flex-wrap:wrap;gap:24px;padding:20px;justify-content:center;align-items:flex-start}
-      #form{flex:1 1 300px;max-width:400px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      h1{grid-column:1/-1;margin:0;font:32px 'Song Myung',serif}
-      label{display:grid;gap:2px}.w{grid-column:1/-1}
-      input,select,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid #f4efdf66;border-radius:0;padding:6px 8px;width:100%}
-      option{background:#1a2827}
-      button{cursor:pointer}.go{background:var(--paper);color:var(--ink);font-weight:700}
-      :focus-visible{outline:2px solid var(--paper);outline-offset:2px}
-      .scroll{max-width:100%;overflow-x:auto}
-      #sheet{--bg:#f4efdf;--fg:#1a2827;width:800px;background:var(--bg);color:var(--fg);padding:14px}
-      #sheet.inv{--bg:#1a2827;--fg:#f4efdf}
-      .frame{border:3px double var(--fg);padding:20px;display:grid;grid-template-columns:310px 1fr;gap:22px}
-      .pic{border:1px solid var(--fg);background:center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
-      #full{height:100%;min-height:640px;background-position:center top}
-      #head{width:150px;height:150px;flex:none;background-position:center top}
-      .top{display:flex;gap:16px;align-items:flex-start}
-      .title{font:20px 'Song Myung',serif}
-      .han{font:900 40px/1.25 'Noto Serif SC','Noto Serif KR',serif;word-break:break-all}
-      .ko{font-size:18px;font-weight:700}
-      .seal{display:inline-block;background:var(--fg);color:var(--bg);padding:2px 12px;margin-top:6px;font-weight:700}
-      .row{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--fg);margin:16px 0;padding:6px 0;text-align:center}
-      .row small{display:block;opacity:.7}
-      .traits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-      .traits div{border:1px solid var(--fg);outline:1px solid var(--fg);outline-offset:-4px;padding:12px 6px;text-align:center;font-weight:900;font-size:16px;word-break:keep-all}
-      h3{font:18px 'Song Myung',serif;margin:16px 0 4px;border-bottom:1px solid var(--fg)}
-      p{margin:0;white-space:pre-wrap;word-break:break-word;min-height:3em}
-      #sheet{position:relative}
-      #ink{position:absolute;inset:0;width:100%;height:100%}
-      .frame{position:relative;padding:34px 28px}
-      .frame::before{content:'';position:absolute;inset:6px;border:1px solid var(--fg);opacity:.45;pointer-events:none}
-      .knot{position:absolute;width:34px;height:34px;border:solid var(--fg);border-width:3px 0 0 3px}
-      .knot::after{content:'';position:absolute;left:6px;top:6px;width:12px;height:12px;border:2px solid var(--fg)}
-      .k1{left:-3px;top:-3px}.k2{right:-3px;top:-3px;transform:scaleX(-1)}.k3{left:-3px;bottom:-3px;transform:scaleY(-1)}.k4{right:-3px;bottom:-3px;transform:scale(-1)}
-      .pic{border:3px double var(--fg)}
-      #head{border-radius:50%}
-      h3{text-align:center;border:0;display:flex;align-items:center;gap:10px}
-      h3::before,h3::after{content:'';flex:1;border-top:1px solid var(--fg);opacity:.5}
-      #sheet.m-head{width:560px}
-      .m-head .frame{grid-template-columns:1fr}
-      .m-head #full,.m-full #head{display:none}
-      .m-head .top{flex-direction:column;align-items:center;text-align:center}
-      .m-head #head{width:230px;height:230px}
-      .logo{grid-column:1/-1;display:flex;align-items:center;gap:16px;font:900 38px/1.3 'Noto Serif KR',serif}
-      .logo::before,.logo::after{content:'';flex:1;border-top:3px double var(--fg)}
-      .logo span{padding-left:14px;letter-spacing:14px}
-      .quote{grid-column:1/-1;text-align:center;font:22px/1.6 'Song Myung',serif;padding:0 20px;word-break:keep-all;overflow-wrap:anywhere}
-      .quote::before{content:'“ ';font-size:30px}.quote::after{content:' ”';font-size:30px}
-      .quote:empty{display:none}
-      #sheet p{background:rgba(244,239,223,.88);padding:6px 10px;font-weight:700}
-      #sheet.inv p{background:rgba(26,40,39,.88)}
-      .frame{border:0;padding:36px 30px}
-      .frame::before,.knot{display:none}
-    </style>
-  </head>
-  <body>
-    <main>
-      <form id="form" onsubmit="return false">
-        <h1>江湖錄 강호록 인물첩</h1>
-        <label>중국 이름<input name="han" placeholder="南宮雪" /></label>
-        <label>한국 이름<input name="ko" placeholder="남궁설" /></label>
-        <label class="w"
-          >별호<input name="alias" placeholder="빙화검(氷花劍)"
-        /></label>
-        <label class="w"
-          >소속<select name="sect">
-            <optgroup label="구파일방">
-              <option>소림사</option>
-              <option>무당파</option>
-              <option>화산파</option>
-              <option>아미파</option>
-              <option>곤륜파</option>
-              <option>종남파</option>
-              <option>청성파</option>
-              <option>점창파</option>
-              <option>공동파</option>
-              <option>개방</option>
-            </optgroup>
-            <optgroup label="오대세가">
-              <option selected>남궁세가</option>
-              <option>사천당가</option>
-              <option>제갈세가</option>
-              <option>하북팽가</option>
-              <option>모용세가</option>
-            </optgroup>
-            <optgroup label="그 외"><option>무소속</option></optgroup>
-          </select></label
-        >
-        <label>나이<input name="age" /></label
-        ><label>성별<input name="sex" /></label>
-        <label>키·체중<input name="body" /></label
-        ><label>무기<input name="weapon" /></label>
-        <label class="w">성격 1<input name="t1" maxlength="10" /></label>
-        <label class="w">성격 2<input name="t2" maxlength="10" /></label>
-        <label class="w">성격 3<input name="t3" maxlength="10" /></label>
-        <label class="w">한마디<input name="line" /></label>
-        <label class="w">외형<textarea name="look" rows="3"></textarea></label>
-        <label class="w"
-          >과거사 / 특이사항<textarea name="past" rows="4"></textarea>
-        </label>
-        <label class="w"
-          >넣을 그림<select id="mode">
-            <option value="">전신 + 두상</option>
-            <option value="m-full">전신만</option>
-            <option value="m-head">두상만</option>
-          </select></label
-        >
-        <label
-          >전신 이미지<input type="file" accept="image/*" data-img="full"
-        /></label>
-        <label
-          >두상 이미지<input type="file" accept="image/*" data-img="head"
-        /></label>
-        <button type="button" id="inv">시트 색 반전</button>
-        <button type="button" id="reset">모두 지우기</button>
-        <button type="button" id="save" class="go w">이미지로 저장</button>
-        <div class="w" id="msg" role="status"></div>
-      </form>
-      <div class="scroll">
-        <div id="sheet">
-          <canvas id="ink"></canvas>
-          <div class="frame">
-            <i class="knot k1"></i><i class="knot k2"></i><i class="knot k3"></i
-            ><i class="knot k4"></i>
-            <div class="logo" lang="ko"><span>江湖錄</span></div>
-            <div class="quote" data-o="line"></div>
-            <div class="pic" id="full">전신 이미지<br />눌러서 넣기</div>
-            <div>
-              <div class="top">
-                <div class="pic" id="head">두상</div>
-                <div>
-                  <div class="title" data-o="alias"></div>
-                  <div class="han" data-o="han">姓名</div>
-                  <div class="ko" data-o="ko">이름</div>
-                  <div class="seal" data-o="sect"></div>
-                </div>
-              </div>
-              <div class="row">
-                <div><small>나이</small><span data-o="age">-</span></div>
-                <div><small>성별</small><span data-o="sex">-</span></div>
-                <div><small>키·체중</small><span data-o="body">-</span></div>
-                <div><small>무기</small><span data-o="weapon">-</span></div>
-              </div>
-              <div class="traits">
-                <div data-o="t1">성격</div>
-                <div data-o="t2">성격</div>
-                <div data-o="t3">성격</div>
-              </div>
-              <h3>외형</h3>
-              <p data-o="look"></p>
-              <h3>과거사 / 특이사항</h3>
-              <p data-o="past"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script>
-      const $=s=>document.querySelector(s),KEY='gangho-sheet';
-      const f=$('#form'),fields=[...f.querySelectorAll('[name]')],empty={},pics={};
-      document.querySelectorAll('[data-o]').forEach(e=>empty[e.dataset.o]=e.textContent);
-      const hint={full:$('#full').innerHTML,head:$('#head').innerHTML};
-      function render(){
-        fields.forEach(i=>$(`[data-o="${i.name}"]`).textContent=i.value||empty[i.name]);
-        for(const k in hint){const e=$('#'+k);e.style.backgroundImage=pics[k]?`url(${pics[k]})`:'';e.innerHTML=pics[k]?'':hint[k]}
-      }
-      function paint(){
-        const s=$('#sheet'),c=$('#ink'),W=s.offsetWidth,H=s.offsetHeight;
-        c.width=W*2;c.height=H*2;
-        const x=c.getContext('2d');x.scale(2,2);
-        const rgb=s.classList.contains('inv')?'244,239,223':'26,40,39',ink=a=>`rgba(${rgb},${a})`;
-        let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-        const blot=(px,py,r,a)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,ink(a));g.addColorStop(1,ink(0));x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)};
-        blot(W-110,95,75,.09);
-        const rough=(pts,amp,n)=>{for(;n--;amp*=.55){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];o.push([(a[0]+b[0])/2,(a[1]+b[1])/2+(rnd()-.5)*amp],b)}pts=o}return pts};
-        const range=(peaks,base,a,detail)=>{
-          const line=rough([[-20,base],...peaks.flatMap(([u,h])=>[[u*W-55,base-h*.45],[u*W-12,base-h],[u*W+14,base-h*.9],[u*W+60,base-h*.3]]),[W+20,base-15]],38,6);
-          const top=Math.min(...line.map(p=>p[1]));
-          for(let k=0;k<5;k++){
-            const g=x.createLinearGradient(0,top,0,base+40);g.addColorStop(0,ink(a*.34));g.addColorStop(.55,ink(a*.13));g.addColorStop(1,ink(0));
-            x.fillStyle=g;x.beginPath();x.moveTo(-20,base+60);
-            line.forEach(([px,py])=>x.lineTo(px+(rnd()-.5)*3,py+k*2.5+(rnd()-.5)*3));
-            x.lineTo(W+20,base+60);x.fill();
-          }
-          line.forEach(([px,py],i)=>{
-            for(let j=0;j<2;j++){const d=rnd()*rnd()*65;x.strokeStyle=ink(a*.5*(1-d/70)*rnd());x.lineWidth=.5+rnd()*1.6;x.beginPath();x.moveTo(px,py+d);x.lineTo(px+rnd()*8-4,py+d+4+rnd()*14);x.stroke()}
-            if(detail&&i%9<4&&rnd()<.35){const h=5+rnd()*9;x.fillStyle=ink(a*.8);x.fillRect(px,py-h,1,h+3);for(let t=0;t<h;t+=2.5){x.beginPath();x.ellipse(px+rnd()*2-1,py-h+t,1.5+t*.35,1.1,rnd()*.4-.2,0,7);x.fill()}}
-          });
-        };
-        range([[.12,120],[.66,200],[.86,130]],H-150,.3);
-        range([[.04,190],[.3,90],[.93,150]],H-85,.45,true);
-        range([[.18,55],[.55,35],[.8,70]],H-22,.6,true);
-        x.strokeStyle=ink(.4);x.lineWidth=1;
-        [[W-200,120],[W-176,106],[W-154,126]].forEach(([px,py])=>{x.beginPath();x.moveTo(px-7,py-2);x.quadraticCurveTo(px-2,py-4,px,py+1);x.quadraticCurveTo(px+3,py-4,px+8,py-3);x.stroke()});
-        for(let i=0;i<W*H/220;i++){x.fillStyle=ink(rnd()*.07);x.fillRect(rnd()*W,rnd()*H,1,1)}
-        x.lineCap='butt';x.strokeStyle=ink(.9);
-        const box=(d,w)=>{x.lineWidth=w;x.strokeRect(d,d,W-d*2,H-d*2)};
-        box(5,3);box(10,1);box(31,1);box(36,2);
-        x.lineWidth=1.8;
-        [[32,13,0,W],[W-13,32,.5,H],[W-32,H-13,1,W],[13,H-32,-.5,H]].forEach(([px,py,r,len])=>{
-          const L=len-64,n=Math.floor(L/20);
-          x.save();x.translate(px,py);x.rotate(r*Math.PI);x.scale(L/(n*20),1);x.beginPath();
-          for(let i=0;i<n;i++){const o=i*20;x.moveTo(o,15);x.lineTo(o+3,15);x.lineTo(o+3,0);x.lineTo(o+17,0);x.lineTo(o+17,11);x.lineTo(o+8,11);x.lineTo(o+8,5);x.lineTo(o+12,5);x.moveTo(o+3,15);x.lineTo(o+20,15)}
-          x.stroke();x.restore();
-        });
-        [[21,21],[W-21,21],[21,H-21],[W-21,H-21]].forEach(([px,py])=>{
-          x.clearRect(px-12,py-12,24,24);x.lineWidth=2;x.strokeRect(px-11,py-11,22,22);
-          x.fillStyle=ink(.9);
-          for(let i=0;i<4;i++){const t=i*Math.PI/2;x.beginPath();x.arc(px+Math.cos(t)*4.5,py+Math.sin(t)*4.5,3,0,7);x.fill()}
-        });
-      }
-      new ResizeObserver(paint).observe($('#sheet'));
-      $('#mode').onchange=e=>{$('#sheet').classList.remove('m-full','m-head');if(e.target.value)$('#sheet').classList.add(e.target.value);paint();store()};
-      function store(){
-        try{localStorage.setItem(KEY,JSON.stringify({v:Object.fromEntries(fields.map(i=>[i.name,i.value])),pics,mode:$('#mode').value,inv:$('#sheet').classList.contains('inv')}))}
-        catch(e){$('#msg').textContent='자동 저장에 실패했어요. 새로고침 전에 이미지로 저장해 주세요.'}
-      }
-      try{const d=JSON.parse(localStorage.getItem(KEY));if(d){fields.forEach(i=>i.value=d.v[i.name]??i.value);Object.assign(pics,d.pics);$('#sheet').classList.toggle('inv',d.inv);if(d.mode){$('#mode').value=d.mode;$('#sheet').classList.add(d.mode)}}}catch(e){}
-      f.addEventListener('input',e=>{if(e.target.name){render();store()}});
-      document.querySelectorAll('[data-img]').forEach(input=>{
-        const k=input.dataset.img;
-        $('#'+k).onclick=()=>input.click();
-        input.onchange=()=>{
-          const file=input.files[0];if(!file)return;
-          const img=new Image(),url=URL.createObjectURL(file);
-          img.onload=()=>{
-            const s=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');
-            c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-            pics[k]=c.toDataURL('image/webp',.88);URL.revokeObjectURL(url);render();store();
-          };
-          img.onerror=()=>$('#msg').textContent='이 파일은 열 수 없어요. PNG나 JPG로 넣어 주세요.';
-          img.src=url;
-        };
-      });
-      $('#inv').onclick=()=>{$('#sheet').classList.toggle('inv');paint();store()};
-      let armed=false;
-      $('#reset').onclick=e=>{
-        if(!armed){armed=true;e.target.textContent='한 번 더 누르면 지워요';setTimeout(()=>{armed=false;e.target.textContent='모두 지우기'},3000);return}
-        f.reset();$('#mode').onchange({target:$('#mode')});delete pics.full;delete pics.head;armed=false;e.target.textContent='모두 지우기';render();store();
-      };
-      let downloads=null;
-      window.claude?.use('downloads').then(d=>downloads=d);
-      $('#save').onclick=async()=>{
-        const msg=$('#msg');msg.textContent='이미지를 만드는 중이에요.';
-        try{
-          await document.fonts.ready;
-          const c=await html2canvas($('#sheet'),{scale:2,windowWidth:1200});
-          const blob=await new Promise(r=>c.toBlob(r));
-          const filename=($('[name=ko]').value||'인물첩').replace(/[\\/:*?"<>|]/g,'')+'.png';
-          if(downloads)await downloads.save({filename,data:blob});
-          else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click()}
-          msg.textContent='이미지를 저장했어요.';
-        }catch(e){msg.textContent='저장하지 못했어요. 다시 눌러 주세요.'}
-      };
-      render();
-    </script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강호록 인물첩</title>
+<meta name="claude:search" content="강호록풍 무협 캐릭터 시트 제작기. 이름, 별호, 문파, 성격, 전신과 두상 그림을 넣어 이미지로 저장하는 인물 프로필 폼. 짙은 청록과 미색의 중국풍 디자인.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Serif+SC:wght@700;900&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2827;--paper:#f4efdf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.7 'Noto Serif KR',serif}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:20px;justify-content:center;align-items:flex-start}
+#form{flex:1 1 300px;max-width:400px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+h1{grid-column:1/-1;margin:0;font:32px 'Song Myung',serif}
+label{display:grid;gap:2px}.w{grid-column:1/-1}
+input,select,textarea,button{font:inherit;color:inherit;background:transparent;border:1px solid #f4efdf66;border-radius:0;padding:6px 8px;width:100%}
+option{background:#1a2827}
+button{cursor:pointer}.go{background:var(--paper);color:var(--ink);font-weight:700}
+:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+.scroll{max-width:100%;overflow-x:auto}
+#sheet{--bg:#f4efdf;--fg:#1a2827;width:800px;background:var(--bg);color:var(--fg);padding:14px}
+#sheet.inv{--bg:#1a2827;--fg:#f4efdf}
+.frame{border:3px double var(--fg);padding:20px;display:grid;grid-template-columns:310px 1fr;gap:22px}
+.pic{border:1px solid var(--fg);background:center/cover no-repeat;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.full{height:100%;min-height:640px;background-position:center top}
+.head{width:150px;height:150px;flex:none;background-position:center top}
+.top{display:flex;gap:16px;align-items:flex-start}
+.title{font:20px 'Song Myung',serif}
+.han{font:900 40px/1.25 'Noto Serif SC','Noto Serif KR',serif;word-break:break-all}
+.ko{font-size:18px;font-weight:700}
+.seal{display:inline-block;background:var(--fg);color:var(--bg);padding:2px 12px;margin-top:6px;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--fg);margin:16px 0;padding:6px 0;text-align:center}
+.row small{display:block;opacity:.7}
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.traits div{border:1px solid var(--fg);outline:1px solid var(--fg);outline-offset:-4px;padding:12px 6px;text-align:center;font-weight:900;font-size:16px;word-break:keep-all}
+h3{font:18px 'Song Myung',serif;margin:16px 0 4px;border-bottom:1px solid var(--fg)}
+p{margin:0;white-space:pre-wrap;word-break:break-word;min-height:3em}
+#sheet{position:relative}
+#ink{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:relative;padding:34px 28px}
+.frame::before{content:'';position:absolute;inset:6px;border:1px solid var(--fg);opacity:.45;pointer-events:none}
+.knot{position:absolute;width:34px;height:34px;border:solid var(--fg);border-width:3px 0 0 3px}
+.knot::after{content:'';position:absolute;left:6px;top:6px;width:12px;height:12px;border:2px solid var(--fg)}
+.k1{left:-3px;top:-3px}.k2{right:-3px;top:-3px;transform:scaleX(-1)}.k3{left:-3px;bottom:-3px;transform:scaleY(-1)}.k4{right:-3px;bottom:-3px;transform:scale(-1)}
+.pic{border:3px double var(--fg)}
+.head{border-radius:50%}
+h3{text-align:center;border:0;display:flex;align-items:center;gap:10px}
+h3::before,h3::after{content:'';flex:1;border-top:1px solid var(--fg);opacity:.5}
+#sheet.m-head{width:560px}
+.m-head .frame{grid-template-columns:1fr}
+.m-head .full,.m-full .head{display:none}
+.m-head .top{flex-direction:column;align-items:center;text-align:center}
+.m-head .head{width:230px;height:230px}
+.logo{grid-column:1/-1;display:flex;align-items:center;gap:16px;font:900 38px/1.3 'Noto Serif KR',serif}
+.logo::before,.logo::after{content:'';flex:1;border-top:3px double var(--fg)}
+.logo span{padding-left:14px;letter-spacing:14px}
+.quote{grid-column:1/-1;text-align:center;font:22px/1.6 'Song Myung',serif;padding:0 20px;word-break:keep-all;overflow-wrap:anywhere}
+.quote::before{content:'“ ';font-size:30px}.quote::after{content:' ”';font-size:30px}
+.quote:empty{display:none}
+#sheet p{background:rgba(244,239,223,.88);padding:6px 10px;font-weight:700}
+#sheet.inv p{background:rgba(26,40,39,.88)}
+.frame{border:0;padding:36px 30px}
+.frame::before,.knot{display:none}
+.frame{display:block}
+.person{display:grid;grid-template-columns:310px 1fr;gap:22px;align-content:start;min-width:0}
+.m-head .person,.duo .person{grid-template-columns:1fr}
+.people{display:grid;gap:30px;margin-top:14px}
+.duo .people{grid-template-columns:1fr 1fr}
+.person[hidden]{display:none}
+#sheet.duo{width:1100px}
+.duo .full{height:540px;min-height:0}
+.tabs{display:flex;gap:6px}.tabs[hidden]{display:none}
+.tabs [aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+#sheet.duo{width:1430px}
+.duo .people{grid-template-columns:minmax(0,1fr) 160px minmax(0,1fr);gap:18px}
+
+.duo .person{grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px}
+.duo .person:last-child{grid-template-columns:minmax(0,1fr) 280px}
+.duo .person:last-child .full{order:1}
+.duo .full{height:100%;min-height:640px}
+#sheet.duo.m-head{width:1030px}
+.duo.m-head .person{grid-template-columns:1fr}
+#relbox{align-self:center;min-width:0;text-align:center}
+#relbox[hidden]{display:none}
+#relbox h3{margin-top:18px;font-size:16px}
+.duoform{display:grid;gap:10px}.duoform[hidden]{display:none}
+.pic.full{background-size:contain;background-position:center}
+#sheet.duo:not(.m-head){width:1490px}
+#sheet.duo:not(.m-head) .person:first-child{grid-template-columns:310px minmax(0,1fr)}
+#sheet.duo:not(.m-head) .person:last-child{grid-template-columns:minmax(0,1fr) 310px}
+.scroll{flex:1 1 320px;min-width:0;overflow:visible}
+#view{overflow:auto;max-width:100%}
+#stage{position:relative;overflow:hidden;margin:0 auto}
+#zoomer{position:absolute;left:0;top:0;transform-origin:0 0}
+.zbar{display:flex;gap:6px;justify-content:center;margin-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--ink);z-index:2}
+.zbar button{width:auto;min-width:44px}
+@media (min-width:760px){
+  html,body{height:100%}body{overflow:hidden}
+  main{height:100%;flex-wrap:nowrap;align-items:stretch}
+  #form{flex:0 0 330px;overflow-y:auto;align-content:start;padding-right:8px;min-height:0}
+  .scroll{flex:1;display:flex;flex-direction:column;min-height:0}
+  #view{flex:1;min-height:0}
+}
+.cap,.cap body,.cap main,.cap .scroll,.cap #view,.cap #stage{height:auto!important;overflow:visible!important}
+.cap #zoomer{transform:none!important;position:static}
+.title{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.title:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<form id="form" onsubmit="return false">
+<h1>江湖錄 강호록 인물첩</h1>
+<label class="w">인원<select id="count"><option value="1">1명</option><option value="2">2명</option></select></label>
+<div class="tabs w" hidden><button type="button" data-tab="0">인물 1</button><button type="button" data-tab="1">인물 2</button></div>
+<label>중국 이름<input name="han" placeholder="南宮雪"></label>
+<label>한국 이름<input name="ko" placeholder="남궁설"></label>
+<label class="w">별호<textarea name="alias" rows="2" placeholder="빙화검&#10;氷花劍"></textarea></label>
+<label class="w">소속<select name="sect">
+<optgroup label="구파일방"><option>소림사</option><option>무당파</option><option>화산파</option><option>아미파</option><option>곤륜파</option><option>종남파</option><option>청성파</option><option>점창파</option><option>공동파</option><option>개방</option></optgroup>
+<optgroup label="오대세가"><option selected>남궁세가</option><option>사천당가</option><option>제갈세가</option><option>하북팽가</option><option>모용세가</option></optgroup>
+<optgroup label="그 외"><option>무소속</option></optgroup></select></label>
+<label>나이<input name="age"></label><label>성별<input name="sex"></label>
+<label>키·체중<input name="body"></label><label>무기<input name="weapon"></label>
+<label class="w">성격 1<input name="t1" maxlength="10"></label>
+<label class="w">성격 2<input name="t2" maxlength="10"></label>
+<label class="w">성격 3<input name="t3" maxlength="10"></label>
+<label class="w">한마디<input name="line"></label>
+<label class="w">외형<textarea name="look" rows="3"></textarea></label>
+<label class="w">과거사 / 특이사항<textarea name="past" rows="4"></textarea></label>
+<label class="w">넣을 그림<select id="mode"><option value="">전신 + 두상</option><option value="m-full">전신만</option><option value="m-head">두상만</option></select></label>
+<label>전신 이미지<input type="file" accept="image/*" data-img="full"></label>
+<label>두상 이미지<input type="file" accept="image/*" data-img="head"></label>
+<div class="duoform w" hidden><label>두 사람의 관계<textarea data-rel="rel" rows="3"></textarea></label><label>인물 1 → 인물 2 감정<textarea data-rel="a" rows="3"></textarea></label><label>인물 2 → 인물 1 감정<textarea data-rel="b" rows="3"></textarea></label></div>
+<button type="button" id="inv">시트 색 반전</button>
+<button type="button" id="reset">모두 지우기</button>
+<button type="button" id="save" class="go w">이미지로 저장</button>
+<div class="w" id="msg" role="status"></div>
+</form>
+<div class="scroll"><div id="sheet"><canvas id="ink"></canvas><div class="frame">
+<i class="knot k1"></i><i class="knot k2"></i><i class="knot k3"></i><i class="knot k4"></i>
+<div class="logo" lang="ko"><span>江湖錄</span></div>
+<div class="people"><div class="person">
+<div class="quote" data-o="line" style="grid-column:1/-1"></div>
+<div class="pic full">전신 이미지<br>눌러서 넣기</div>
+<div>
+<div class="top"><div class="pic head">두상</div>
+<div><div class="title" data-o="alias"></div><div class="han" data-o="han">姓名</div><div class="ko" data-o="ko">이름</div><div class="seal" data-o="sect"></div></div></div>
+<div class="row"><div><small>나이</small><span data-o="age">-</span></div><div><small>성별</small><span data-o="sex">-</span></div><div><small>키·체중</small><span data-o="body">-</span></div><div><small>무기</small><span data-o="weapon">-</span></div></div>
+<div class="traits"><div data-o="t1">성격</div><div data-o="t2">성격</div><div data-o="t3">성격</div></div>
+<h3>외형</h3><p data-o="look"></p>
+<h3>과거사 / 특이사항</h3><p data-o="past"></p>
+</div></div></div></div></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),KEY='gangho-sheet';
+const f=$('#form'),sheet=$('#sheet'),fields=[...f.querySelectorAll('[name]')];
+const first=$('.person'),second=first.cloneNode(true);first.after(second);
+const els=[first,second],empty={};
+first.querySelectorAll('[data-o]').forEach(e=>empty[e.dataset.o]=e.textContent);
+const hint={full:first.querySelector('.full').innerHTML,head:first.querySelector('.head').innerHTML};
+const blank=()=>({v:{sect:'남궁세가'},pics:{}});
+let people=[blank(),blank()],cur=0,rel={};
+const box=document.createElement('div');box.id='relbox';
+box.innerHTML='<h3>관계</h3><p></p><h3></h3><p></p><h3></h3><p></p>';
+first.after(box);
+const relInputs=[...f.querySelectorAll('[data-rel]')];
+const fillRel=()=>relInputs.forEach(i=>i.value=rel[i.dataset.rel]||'');
+function render(){
+  const [n1,n2]=people.map((d,i)=>d.v.ko||d.v.han||'인물 '+(i+1)),ps=box.querySelectorAll('p'),hs=box.querySelectorAll('h3');
+  ['rel','a','b'].forEach((k,i)=>ps[i].textContent=rel[k]||'');
+  hs[1].textContent=n1+' → '+n2;hs[2].textContent=n2+' → '+n1;
+  people.forEach((d,n)=>{
+    const el=els[n];
+    fields.forEach(i=>el.querySelector(`[data-o="${i.name}"]`).textContent=d.v[i.name]||empty[i.name]);
+    for(const k in hint){const e=el.querySelector('.'+k);e.style.backgroundImage=d.pics[k]?`url(${d.pics[k]})`:'';e.innerHTML=d.pics[k]?'':hint[k]}
+  });
+}
+function fill(){
+  fields.forEach(i=>i.value=people[cur].v[i.name]||(i.name==='sect'?'남궁세가':''));
+  f.querySelectorAll('[data-img]').forEach(i=>i.value='');
+  f.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tab===cur));
+}
+function layout(){
+  const duo=$('#count').value==='2',mode=$('#mode').value;
+  if(!duo&&cur){cur=0;fill()}
+  second.hidden=!duo;$('.tabs').hidden=!duo;box.hidden=!duo;$('.duoform').hidden=!duo;
+  sheet.classList.toggle('duo',duo);sheet.classList.remove('m-full','m-head');if(mode)sheet.classList.add(mode);
+  paint();
+}
+function paint(){
+  const s=$('#sheet'),c=$('#ink'),W=s.offsetWidth,H=s.offsetHeight;
+  c.width=W*2;c.height=H*2;
+  const x=c.getContext('2d');x.scale(2,2);
+  const rgb=s.classList.contains('inv')?'244,239,223':'26,40,39',ink=a=>`rgba(${rgb},${a})`;
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const blot=(px,py,r,a)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,ink(a));g.addColorStop(1,ink(0));x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)};
+  blot(W-110,95,75,.09);
+  const rough=(pts,amp,n)=>{for(;n--;amp*=.55){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];o.push([(a[0]+b[0])/2,(a[1]+b[1])/2+(rnd()-.5)*amp],b)}pts=o}return pts};
+  const range=(peaks,base,a,detail)=>{
+    const line=rough([[-20,base],...peaks.flatMap(([u,h])=>[[u*W-55,base-h*.45],[u*W-12,base-h],[u*W+14,base-h*.9],[u*W+60,base-h*.3]]),[W+20,base-15]],38,6);
+    const top=Math.min(...line.map(p=>p[1]));
+    for(let k=0;k<5;k++){
+      const g=x.createLinearGradient(0,top,0,base+40);g.addColorStop(0,ink(a*.34));g.addColorStop(.55,ink(a*.13));g.addColorStop(1,ink(0));
+      x.fillStyle=g;x.beginPath();x.moveTo(-20,base+60);
+      line.forEach(([px,py])=>x.lineTo(px+(rnd()-.5)*3,py+k*2.5+(rnd()-.5)*3));
+      x.lineTo(W+20,base+60);x.fill();
+    }
+    line.forEach(([px,py],i)=>{
+      for(let j=0;j<2;j++){const d=rnd()*rnd()*65;x.strokeStyle=ink(a*.5*(1-d/70)*rnd());x.lineWidth=.5+rnd()*1.6;x.beginPath();x.moveTo(px,py+d);x.lineTo(px+rnd()*8-4,py+d+4+rnd()*14);x.stroke()}
+      if(detail&&i%9<4&&rnd()<.35){const h=5+rnd()*9;x.fillStyle=ink(a*.8);x.fillRect(px,py-h,1,h+3);for(let t=0;t<h;t+=2.5){x.beginPath();x.ellipse(px+rnd()*2-1,py-h+t,1.5+t*.35,1.1,rnd()*.4-.2,0,7);x.fill()}}
+    });
+  };
+  range([[.12,120],[.66,200],[.86,130]],H-150,.3);
+  range([[.04,190],[.3,90],[.93,150]],H-85,.45,true);
+  range([[.18,55],[.55,35],[.8,70]],H-22,.6,true);
+  x.strokeStyle=ink(.4);x.lineWidth=1;
+  [[W-200,120],[W-176,106],[W-154,126]].forEach(([px,py])=>{x.beginPath();x.moveTo(px-7,py-2);x.quadraticCurveTo(px-2,py-4,px,py+1);x.quadraticCurveTo(px+3,py-4,px+8,py-3);x.stroke()});
+  for(let i=0;i<W*H/220;i++){x.fillStyle=ink(rnd()*.07);x.fillRect(rnd()*W,rnd()*H,1,1)}
+  x.lineCap='butt';x.strokeStyle=ink(.9);
+  const box=(d,w)=>{x.lineWidth=w;x.strokeRect(d,d,W-d*2,H-d*2)};
+  box(5,3);box(10,1);box(31,1);box(36,2);
+  x.lineWidth=1.8;
+  [[32,13,0,W],[W-13,32,.5,H],[W-32,H-13,1,W],[13,H-32,-.5,H]].forEach(([px,py,r,len])=>{
+    const L=len-64,n=Math.floor(L/20);
+    x.save();x.translate(px,py);x.rotate(r*Math.PI);x.scale(L/(n*20),1);x.beginPath();
+    for(let i=0;i<n;i++){const o=i*20;x.moveTo(o,15);x.lineTo(o+3,15);x.lineTo(o+3,0);x.lineTo(o+17,0);x.lineTo(o+17,11);x.lineTo(o+8,11);x.lineTo(o+8,5);x.lineTo(o+12,5);x.moveTo(o+3,15);x.lineTo(o+20,15)}
+    x.stroke();x.restore();
+  });
+  [[21,21],[W-21,21],[21,H-21],[W-21,H-21]].forEach(([px,py])=>{
+    x.clearRect(px-12,py-12,24,24);x.lineWidth=2;x.strokeRect(px-11,py-11,22,22);
+    x.fillStyle=ink(.9);
+    for(let i=0;i<4;i++){const t=i*Math.PI/2;x.beginPath();x.arc(px+Math.cos(t)*4.5,py+Math.sin(t)*4.5,3,0,7);x.fill()}
+  });
+}
+function store(){
+  try{localStorage.setItem(KEY,JSON.stringify({rel,people,count:$('#count').value,mode:$('#mode').value,inv:sheet.classList.contains('inv')}))}
+  catch(e){$('#msg').textContent='자동 저장에 실패했어요. 새로고침 전에 이미지로 저장해 주세요.'}
+}
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){
+  rel=d.rel||{};
+  if(d.people)people=d.people;else people[0]={v:d.v||{},pics:d.pics||{}};
+  $('#count').value=d.count||'1';$('#mode').value=d.mode||'';sheet.classList.toggle('inv',!!d.inv);
+}}catch(e){}
+const edit=e=>{const n=e.target.name;if(n){people[cur].v[n]=e.target.value;render();store()}};
+f.addEventListener('input',edit);f.addEventListener('change',edit);
+f.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{cur=+b.dataset.tab;fill()});
+$('#count').onchange=$('#mode').onchange=()=>{layout();store()};
+f.querySelectorAll('[data-img]').forEach(input=>{
+  const k=input.dataset.img;
+  els.forEach((el,n)=>el.querySelector('.'+k).onclick=()=>{cur=n;fill();input.click()});
+  input.onchange=()=>{
+    const file=input.files[0],who=people[cur];if(!file)return;
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const z=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=img.width*z;c.height=img.height*z;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      who.pics[k]=(k==='full'?trim(c):c).toDataURL('image/webp',.86);URL.revokeObjectURL(url);render();store();
+    };
+    img.onerror=()=>$('#msg').textContent='이 파일은 열 수 없어요. PNG나 JPG로 넣어 주세요.';
+    img.src=url;
+  };
+});
+$('#inv').onclick=()=>{sheet.classList.toggle('inv');paint();store()};
+let armed=false;
+$('#reset').onclick=e=>{
+  if(!armed){armed=true;e.target.textContent='한 번 더 누르면 지워요';setTimeout(()=>{armed=false;e.target.textContent='모두 지우기'},3000);return}
+  people=[blank(),blank()];rel={};fillRel();armed=false;e.target.textContent='모두 지우기';fill();render();store();
+};
+let downloads=null;
+window.claude?.use('downloads').then(d=>downloads=d);
+$('#save').onclick=async()=>{
+  const msg=$('#msg');msg.textContent='이미지를 만드는 중이에요.';
+  try{
+    await document.fonts.ready;
+    const c=await html2canvas(sheet,{scale:2,windowWidth:1800,onclone:d=>d.documentElement.classList.add('cap')});
+    const blob=await new Promise(r=>c.toBlob(r));
+    const names=people.slice(0,+$('#count').value).map(d=>d.v.ko).filter(Boolean).join('_');
+    const filename=(names||'인물첩').replace(/[\\/:*?"<>|]/g,'')+'.png';
+    if(downloads)await downloads.save({filename,data:blob});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click()}
+    msg.textContent='이미지를 저장했어요.';
+  }catch(e){msg.textContent='저장하지 못했어요. 다시 눌러 주세요.'}
+};
+relInputs.forEach(i=>i.oninput=()=>{rel[i.dataset.rel]=i.value;render();store()});
+function trim(c){
+  const W=c.width,H=c.height,p=c.getContext('2d').getImageData(0,0,W,H).data;
+  const at=(x,y)=>(y*W+x)*4;
+  const same=(i,j)=>(p[i+3]<12&&p[j+3]<12)||[0,1,2,3].every(n=>Math.abs(p[i+n]-p[j+n])<14);
+  if(![at(W-1,0),at(0,H-1),at(W-1,H-1)].every(i=>same(i,0)))return c;
+  let l=W,r=-1,t=H,b=-1;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!same(at(x,y),0)){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
+  if(r<0)return c;
+  l=Math.max(0,l-4);t=Math.max(0,t-4);r=Math.min(W-1,r+4);b=Math.min(H-1,b+4);
+  const o=document.createElement('canvas');o.width=r-l+1;o.height=b-t+1;
+  o.getContext('2d').drawImage(c,l,t,o.width,o.height,0,0,o.width,o.height);
+  return o;
+}
+people.forEach(d=>{
+  if(!d.pics.full)return;
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);d.pics.full=trim(c).toDataURL('image/webp',.9);render();store()};
+  img.src=d.pics.full;
+});
+const scroll=$('.scroll'),view=document.createElement('div'),stage=document.createElement('div'),zoomer=document.createElement('div'),bar=document.createElement('div');
+view.id='view';stage.id='stage';zoomer.id='zoomer';bar.className='zbar';
+bar.innerHTML='<button type="button" data-z="out" aria-label="축소">−</button><button type="button" data-z="one" aria-live="polite">100%</button><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="fit">화면에 맞춤</button>';
+zoomer.append(sheet);stage.append(zoomer);view.append(stage);scroll.append(bar,view);
+let scale=1,auto=true;
+function zoom(){
+  const w=sheet.offsetWidth,h=sheet.offsetHeight;
+  if(auto){
+    scale=Math.min(1,view.clientWidth/w);
+    if(matchMedia('(min-width:760px)').matches)scale=Math.min(scale,view.clientHeight/h);
+  }
+  zoomer.style.transform=`scale(${scale})`;stage.style.width=w*scale+'px';stage.style.height=h*scale+'px';
+  bar.querySelector('[data-z=one]').textContent=Math.round(scale*100)+'%';
+}
+function setZoom(v){auto=false;scale=Math.min(2,Math.max(.2,v));zoom()}
+bar.onclick=e=>{
+  const z=e.target.dataset.z;
+  if(z==='fit'){auto=true;zoom()}else if(z)setZoom(z==='one'?1:scale*(z==='in'?1.2:1/1.2));
+};
+view.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(scale*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+const watch=new ResizeObserver(zoom);watch.observe(sheet);watch.observe(view);
+fillRel();fill();render();layout();
+new ResizeObserver(paint).observe(sheet);
+</script>
+</body>
 </html>
